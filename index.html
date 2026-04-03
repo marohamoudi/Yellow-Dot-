@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Double Scoop Cafe — Feel The Real Taste</title>
+<meta name="description" content="Double Scoop Cafe Abu Dhabi — specialty coffee, rolled ice cream, artisan crepes, acai bowls.">
+<meta name="theme-color" content="#E84B8A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+button{border:none;cursor:pointer;font-family:inherit;background:none}
+:root{
+  --pink:#E84B8A;--pink-light:#FADCE7;--pink-50:#FFF0F5;
+  --coral:#E8836B;--red:#D94452;--gold:#D4A44C;
+  --cream:#FFF8F2;--warm:#FEF3E8;--bg:#fff;
+  --text:#1A1A2E;--text-2:#6B6580;--text-3:#9A94A8;
+  --border:rgba(232,75,138,0.08);--glass:rgba(255,255,255,0.75);
+  --sh-sm:0 4px 14px rgba(0,0,0,0.06);--sh-md:0 8px 30px rgba(0,0,0,0.08);
+  --sh-lg:0 20px 60px rgba(0,0,0,0.12);--sh-pink:0 8px 30px rgba(232,75,138,0.2);
+  --r:20px;--r-sm:12px;--r-xs:8px;--max-w:1200px;--nav-h:64px;
+  --ease:cubic-bezier(0.4,0,0.2,1);--ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+@media(min-width:768px){.container{padding:0 32px}}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.1;font-weight:700}
+.sr{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sr.v{opacity:1;transform:translateY(0)}
+.sr-d1{transition-delay:.1s}.sr-d2{transition-delay:.2s}.sr-d3{transition-delay:.3s}.sr-d4{transition-delay:.4s}.sr-d5{transition-delay:.5s}
+.sr-s{opacity:0;transform:scale(.92);transition:opacity .7s var(--ease),transform .7s var(--ease-spring)}.sr-s.v{opacity:1;transform:scale(1)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:9999;height:var(--nav-h);transition:all .4s var(--ease)}
+.nav::before{content:'';position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.2);opacity:0;transition:opacity .4s}
+.nav.scrolled::before{opacity:1}
+.nav-inner{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:100%}
+.nav-logo{display:flex;align-items:center;gap:10px;z-index:10}
+.nav-logo svg{width:36px;height:36px;flex-shrink:0}
+.nav-logo-text{font-family:'Pacifico',cursive;font-size:1.15rem;color:var(--pink);transition:color .3s;white-space:nowrap}
+.nav.hm .nav-logo-text{color:#fff}.nav.scrolled .nav-logo-text{color:var(--pink)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:.82rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--text);transition:color .3s;position:relative}
+.nav.hm .nav-links a{color:rgba(255,255,255,.85)}.nav.scrolled .nav-links a{color:var(--text)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--pink);border-radius:2px;transition:width .3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}.nav-links a:hover{color:var(--pink)!important}
+.nav-cta a{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.8rem;letter-spacing:.5px;text-transform:uppercase;background:var(--pink);color:#fff;transition:all .3s;box-shadow:var(--sh-pink)}
+.nav-cta a:hover{background:var(--red);transform:translateY(-2px)}
+.nav-tog{display:none;z-index:10;width:44px;height:44px;align-items:center;justify-content:center}
+.nav-tog span{display:block;width:22px;height:2px;background:var(--text);border-radius:4px;transition:all .3s;position:relative}
+.nav-tog span::before,.nav-tog span::after{content:'';position:absolute;left:0;width:100%;height:2px;background:inherit;border-radius:4px;transition:all .3s}
+.nav-tog span::before{top:-7px}.nav-tog span::after{top:7px}
+.nav.hm .nav-tog span{background:#fff}.nav.scrolled .nav-tog span{background:var(--text)}
+.nav-tog.open span{background:transparent}.nav-tog.open span::before{top:0;transform:rotate(45deg);background:var(--text)}.nav-tog.open span::after{top:0;transform:rotate(-45deg);background:var(--text)}
+@media(max-width:768px){.nav-tog{display:flex}.nav-links,.nav-cta{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);flex-direction:column;justify-content:center;align-items:center;gap:36px;transform:translateY(-100%);transition:transform .5s var(--ease);z-index:5}.nav-links.open,.nav-cta.open{transform:translateY(0)}.nav-links a{font-size:1.2rem;color:var(--text)!important}.nav-cta{gap:0}}
+
+/* HERO — blank gradient */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--nav-h) 0 0;background:linear-gradient(135deg,#1A1A2E 0%,#2D1B3D 30%,#3D1F47 50%,#2A1530 70%,#1A1A2E 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(232,75,138,0.15),transparent),radial-gradient(ellipse 50% 40% at 80% 20%,rgba(212,164,76,0.1),transparent),radial-gradient(ellipse 40% 60% at 50% 50%,rgba(232,131,107,0.08),transparent)}
+.hero-pts{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hero-pt{position:absolute;border-radius:50%;background:rgba(255,255,255,.2);animation:pf linear infinite}
+@keyframes pf{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) rotate(720deg);opacity:0}}
+.hero-c{position:relative;z-index:3;text-align:center;padding:0 20px;max-width:680px}
+.hero-ey{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fu .9s .3s var(--ease) forwards}
+.hero-ey .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero h1{font-size:clamp(2.8rem,8vw,5.5rem);font-weight:700;color:#fff;line-height:.95;margin-bottom:24px;opacity:0;animation:fu .9s .5s var(--ease) forwards}
+.hero h1 em{font-family:'Pacifico',cursive;font-style:normal;color:var(--pink-light);display:block;font-size:.55em;margin-top:12px}
+.hero-sub{font-size:clamp(.95rem,2.5vw,1.15rem);color:rgba(255,255,255,.65);line-height:1.7;max-width:460px;margin:0 auto 36px;opacity:0;animation:fu .9s .7s var(--ease) forwards}
+.hero-acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fu .9s .9s var(--ease) forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;border-radius:50px;font-weight:700;font-size:.88rem;letter-spacing:.5px;text-transform:uppercase;transition:all .35s var(--ease)}
+.btn-f{background:var(--pink);color:#fff;box-shadow:var(--sh-pink)}.btn-f:hover{background:var(--red);transform:translateY(-3px)}
+.btn-g{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.btn-g:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+.hero-sh{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.hero-sl{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);animation:sp 2s ease infinite}
+@keyframes sp{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.stats{padding:40px 0;background:linear-gradient(135deg,var(--pink),var(--red));color:#fff}
+.stats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat h3{font-family:'Pacifico',cursive;font-size:clamp(1.8rem,4vw,2.6rem)}.stat p{font-size:.78rem;opacity:.8;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+@media(max-width:768px){.stats-g{grid-template-columns:repeat(2,1fr);gap:24px}}
+
+/* SEC HEADERS */
+.sh{text-align:center;margin-bottom:48px}
+.sh-lb{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.sh-lb::before,.sh-lb::after{content:'';width:20px;height:1px;background:var(--pink);opacity:.4}
+.sh-t{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;color:var(--text);margin-bottom:16px}
+.sh-d{font-size:1rem;color:var(--text-2);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* ABOUT */
+.about{padding:100px 0;background:var(--bg)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-m{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-mi{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-md);transition:transform .5s var(--ease);background:var(--pink-50)}.about-mi:hover{transform:translateY(-6px)}.about-mi img{width:100%;height:100%;object-fit:cover}.about-mi:nth-child(1){aspect-ratio:4/5}.about-mi:nth-child(2){aspect-ratio:4/5;margin-top:40px}
+.about-txt h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:24px;text-align:left}.about-txt h2 span{font-family:'Pacifico',cursive;color:var(--pink);font-size:.85em}.about-txt p{color:var(--text-2);line-height:1.8;margin-bottom:16px;font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.chip{padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:700;text-transform:uppercase;background:var(--pink-50);color:var(--pink);transition:all .3s}.chip:hover{background:var(--pink);color:#fff;transform:translateY(-2px)}
+@media(max-width:768px){.about-g{grid-template-columns:1fr;gap:40px}.about-txt h2{text-align:center}.chips{justify-content:center}}
+
+/* MENU BOOKLET */
+.menu-s{padding:100px 0;background:linear-gradient(180deg,var(--cream),var(--pink-50))}
+.menu-bw{max-width:540px;margin:0 auto;perspective:2200px;position:relative}
+.menu-b{position:relative;height:640px;transform-style:preserve-3d}
+.menu-p{position:absolute;inset:0;background:#fff;border-radius:var(--r);box-shadow:0 2px 4px rgba(0,0,0,.02),0 4px 8px rgba(0,0,0,.03),0 8px 16px rgba(0,0,0,.04),0 16px 32px rgba(0,0,0,.05),0 32px 64px rgba(0,0,0,.06);padding:40px 32px 32px;backface-visibility:hidden;transition:all .6s var(--ease);opacity:0;transform:scale(.97);pointer-events:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background-image:linear-gradient(135deg,rgba(255,248,242,.5),transparent 50%)}
+.menu-p.on{opacity:1;transform:scale(1);pointer-events:auto;z-index:5}.menu-p.pv{opacity:0;transform:scale(.97);pointer-events:none}
+.menu-p::before{content:'';position:absolute;top:16px;left:0;bottom:16px;width:3px;background:linear-gradient(180deg,var(--gold),var(--pink),var(--gold));border-radius:0 3px 3px 0;opacity:.7}
+.menu-p::after{content:'';position:absolute;top:0;left:0;bottom:0;width:24px;background:linear-gradient(90deg,rgba(0,0,0,.03),transparent);border-radius:var(--r) 0 0 var(--r);pointer-events:none}
+.mh{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid rgba(232,75,138,.1)}
+.mh-i{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--pink-50),var(--pink-light));color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;box-shadow:0 2px 8px rgba(232,75,138,.1)}
+.mh-t{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--text);letter-spacing:-.02em;line-height:1.2}.mh-s{font-size:.78rem;color:var(--text-3);margin-top:3px;font-style:italic}
+.ml{display:flex;flex-direction:column}.mr{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.04);transition:all .2s}.mr:last-child{border-bottom:none}.mr:hover{background:linear-gradient(90deg,var(--pink-50),transparent);margin:0 -16px;padding:13px 16px;border-radius:var(--r-xs)}
+.mr-l{flex:1;min-width:0;padding-right:12px}.mn{font-weight:600;font-size:.95rem;color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}.mn.accent{color:var(--pink);font-weight:700}.md{font-size:.76rem;color:var(--text-3);margin-top:3px;line-height:1.4}.mp{font-weight:800;color:var(--pink);font-size:.95rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-sep{margin-top:10px!important;padding-top:14px!important;border-top:1.5px solid var(--pink-light)!important}
+.mpn{font-size:.7rem;color:var(--text-3);text-align:center;margin-top:20px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding-top:16px;border-top:1px solid rgba(0,0,0,.04)}
+.m-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:36px}
+.m-btn{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04);display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--text);border:1.5px solid rgba(232,75,138,.1)}.m-btn:hover{background:var(--pink);color:#fff;transform:scale(1.1);box-shadow:var(--sh-pink);border-color:var(--pink)}.m-btn:disabled{opacity:.25;pointer-events:none}.m-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.m-dots{display:flex;gap:6px;align-items:center}.m-dot{width:8px;height:8px;border-radius:50%;background:var(--pink-light);transition:all .35s;cursor:pointer;border:1.5px solid transparent}.m-dot:hover{border-color:var(--pink)}.m-dot.on{background:var(--pink);width:28px;border-radius:4px;border-color:var(--pink)}
+@media(max-width:480px){.menu-p{padding:32px 24px 24px}.mh-t{font-size:1.35rem}.menu-b{height:580px}}
+
+/* SPECIALS */
+.specials{padding:100px 0;background:var(--bg)}
+.sp-scroll{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:8px 0 32px;max-width:var(--max-w);margin:0 auto;padding-left:20px;padding-right:20px}
+.sc{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh-sm);transition:all .4s;border:1px solid var(--border)}.sc:hover{transform:translateY(-8px);box-shadow:var(--sh-lg)}
+@media(max-width:1024px){.sp-scroll{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sp-scroll{grid-template-columns:1fr;max-width:400px}}
+.sc-img{position:relative;height:200px;overflow:hidden;background:var(--pink-50)}.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.sc:hover .sc-img img{transform:scale(1.08)}
+.sc-badge{position:absolute;top:12px;left:12px;padding:5px 14px;border-radius:50px;background:var(--gold);color:#fff;font-size:.7rem;font-weight:800;text-transform:uppercase}
+.sc-body{padding:20px}.sc-body h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:6px;font-weight:700}.sc-body p{font-size:.85rem;color:var(--text-2);line-height:1.6}
+.sc-ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}.sc-pr{font-weight:800;color:var(--pink);font-size:1.05rem}.sc-tag{font-size:.7rem;font-weight:700;color:var(--text-3);text-transform:uppercase}
+
+/* GALLERY — bigger, less cropped */
+.gallery{padding:100px 0;background:var(--pink-50)}
+.gal-g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gal-i{border-radius:var(--r-sm);overflow:hidden;position:relative;cursor:pointer;background:var(--pink-light)}
+.gal-i img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}.gal-i:hover img{transform:scale(1.04)}
+.gal-i::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(232,75,138,.25),transparent 50%);opacity:0;transition:opacity .3s}.gal-i:hover::after{opacity:1}
+.gal-i.landscape{aspect-ratio:4/3}.gal-i.wide{grid-column:span 2;aspect-ratio:2/1}
+@media(min-width:768px){.gal-g{grid-template-columns:repeat(4,1fr);gap:14px}.gal-i.wide{grid-column:span 2}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:94vw;max-height:90vh;border-radius:var(--r-sm);box-shadow:0 20px 80px rgba(0,0,0,.5);transform:scale(.9);transition:transform .4s var(--ease-spring);object-fit:contain}.lb.open img{transform:scale(1)}
+.lb-x{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;transition:background .3s;z-index:1}.lb-x:hover{background:rgba(255,255,255,.2)}
+
+/* REVIEWS */
+.reviews{padding:100px 0;background:var(--bg)}
+.rev-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.rev-c{background:var(--cream);border-radius:var(--r);padding:28px;border:1px solid var(--border);transition:transform .3s}.rev-c:hover{transform:translateY(-4px)}
+.rev-st{color:var(--gold);font-size:.85rem;margin-bottom:14px;letter-spacing:2px}.rev-t{font-size:.92rem;line-height:1.7;color:var(--text);margin-bottom:20px;font-style:italic}
+.rev-a{display:flex;align-items:center;gap:12px}.rev-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--coral));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem}.rev-n{font-weight:700;font-size:.88rem}.rev-v{font-size:.75rem;color:var(--text-3)}
+
+/* LOCATION */
+.location{padding:100px 0;background:var(--warm)}
+.loc-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.loc-h{font-size:1.5rem;margin-bottom:28px}.loc-i{display:flex;gap:14px;margin-bottom:24px;align-items:flex-start}
+.loc-ic{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:var(--pink-50);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.loc-t h4{font-weight:700;font-size:.92rem;margin-bottom:3px}.loc-t p{font-size:.88rem;color:var(--text-2);line-height:1.5}.loc-t a{color:var(--pink);font-weight:700}
+.loc-map{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-md);height:400px;border:3px solid #fff}.loc-map iframe{width:100%;height:100%;border:none}
+@media(max-width:768px){.loc-g{grid-template-columns:1fr}.loc-map{height:300px}}
+
+/* CTA & FOOTER */
+.cta{padding:80px 0;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pink),var(--red) 60%,var(--coral));color:#fff}
+.cta::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 30% 50%,rgba(255,255,255,.08),transparent 50%),radial-gradient(circle at 80% 30%,rgba(255,255,255,.06),transparent 40%)}
+.cta h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:14px;color:#fff;position:relative;z-index:1}.cta p{font-size:1rem;opacity:.85;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.btn-w{background:#fff;color:var(--pink);padding:16px 36px;border-radius:50px;font-weight:800;font-size:.92rem;transition:all .3s;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:1;box-shadow:0 4px 20px rgba(0,0,0,.1)}.btn-w:hover{transform:translateY(-3px)}
+.footer{background:#1A1A2E;color:#fff;padding:60px 0 28px}
+.ft-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}.ft-logo{font-family:'Pacifico',cursive;font-size:1.4rem;color:var(--pink-light);margin-bottom:12px}.footer .ft-desc{font-size:.85rem;opacity:.6;line-height:1.7;max-width:260px}.footer h4{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--pink-light);margin-bottom:16px}.footer ul li{margin-bottom:8px}.footer ul li a{font-size:.85rem;opacity:.6;transition:opacity .3s}.footer ul li a:hover{opacity:1;color:var(--pink-light)}
+.ft-soc{display:flex;gap:10px;margin-top:18px}.ft-soc a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .3s}.ft-soc a:hover{background:var(--pink);transform:translateY(-2px)}.ft-soc a svg{width:16px;height:16px;fill:#fff}
+.ft-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:.78rem;opacity:.4}
+@media(max-width:768px){.ft-g{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:480px){.ft-g{grid-template-columns:1fr}.btn{padding:13px 24px;font-size:.82rem}section{padding:70px 0}}
+</style>
+</head>
+<body>
+<nav class="nav hm" id="nav"><div class="nav-inner"><a href="#" class="nav-logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 38L8 16h24L20 38z" fill="#F4A623"/><ellipse cx="20" cy="14" rx="14" ry="8" fill="#E84B8A"/><ellipse cx="20" cy="11" rx="11" ry="6.5" fill="#FADCE7"/><ellipse cx="20" cy="9" rx="8" ry="5" fill="#fff"/><circle cx="16" cy="9" r="1.2" fill="#F4A623"/><circle cx="22" cy="8" r=".9" fill="#E84B8A"/></svg><span class="nav-logo-text">Double Scoop</span></a><div class="nav-links" id="nL"><a href="#about">About</a><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#gallery">Gallery</a><a href="#location">Visit</a></div><div class="nav-cta" id="nC"><a href="tel:+971544549670">Order Now</a></div><button class="nav-tog" id="nT" aria-label="Menu"><span></span></button></div></nav>
+
+<section class="hero" id="hero"><div class="hero-pts" id="hPts"></div><div class="hero-c"><div class="hero-ey"><span class="dot"></span> 4.9 ★ Rated · Abu Dhabi</div><h1>Feel The<br>Real Taste<em>Double Scoop Cafe</em></h1><p class="hero-sub">Specialty coffee, rolled ice cream, artisan crepes & fresh juices — crafted with love in Abu Dhabi.</p><div class="hero-acts"><a href="#menu" class="btn btn-f">Explore Menu</a><a href="https://maps.app.goo.gl/QnRGrqRgMxAiQsUC7" target="_blank" rel="noopener" class="btn btn-g">Find Us</a></div></div><div class="hero-sh"><div class="hero-sl"></div>Scroll</div></section>
+
+<div class="stats"><div class="container"><div class="stats-g"><div class="stat sr"><h3>196+</h3><p>Menu Items</p></div><div class="stat sr sr-d1"><h3>4.9</h3><p>Google Rating</p></div><div class="stat sr sr-d2"><h3>377+</h3><p>Happy Reviews</p></div><div class="stat sr sr-d3"><h3>16h</h3><p>Open Daily</p></div></div></div></div>
+
+<section class="about" id="about"><div class="container"><div class="about-g"><div class="about-m sr"><div class="about-mi"><img src="pictures/interior-arches.jpg" alt="Pink arched interior" loading="lazy"></div><div class="about-mi"><img src="pictures/interior-full.jpg" alt="Cafe interior" loading="lazy"></div></div><div class="about-txt sr sr-d2"><div class="sh-lb">Our Story</div><h2>Where the Flavour <span>Inspires You</span></h2><p>Nestled in Abu Dhabi's Al Sa'adah district, Double Scoop Cafe is more than a dessert shop — it's a destination. Our pink-walled haven blends specialty coffee culture with artisan ice cream craft.</p><p>From meticulously brewed V60 pour-overs to theatrical rolled ice cream, we believe every detail matters. Our menu spans specialty coffee, acai bowls, hand-folded crepes, fresh juices, and show-stopping desserts.</p><div class="chips"><span class="chip">Specialty Coffee</span><span class="chip">Rolled Ice Cream</span><span class="chip">Artisan Crepes</span><span class="chip">Acai Bowls</span><span class="chip">Fresh Juices</span><span class="chip">Home Delivery</span></div></div></div></div></section>
+
+<section class="menu-s" id="menu"><div class="container"><div class="sh sr"><div class="sh-lb">Our Menu</div><h2 class="sh-t">The Full Experience</h2><p class="sh-d">Swipe through our booklet — from rich espresso to indulgent desserts. All prices VAT inclusive.</p></div><div class="menu-bw sr-s"><div class="menu-b" id="mB">
+<div class="menu-p on" data-p="0"><div class="mh"><div class="mh-i">☕</div><div><div class="mh-t">Hot Coffee</div><div class="mh-s">Specialty beans, expertly brewed</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn">Seasonal Espresso</div></div><div class="mp">17</div></div><div class="mr"><div class="mr-l"><div class="mn">Americano</div></div><div class="mp">18</div></div><div class="mr"><div class="mr-l"><div class="mn">Cafe Latte</div></div><div class="mp">23</div></div><div class="mr"><div class="mr-l"><div class="mn">Cappuccino</div></div><div class="mp">22</div></div><div class="mr"><div class="mr-l"><div class="mn">Cortado</div></div><div class="mp">22</div></div><div class="mr"><div class="mr-l"><div class="mn">Piccolo</div></div><div class="mp">22</div></div><div class="mr"><div class="mr-l"><div class="mn">Flat White</div></div><div class="mp">22</div></div><div class="mr"><div class="mr-l"><div class="mn">Macchiato</div></div><div class="mp">19</div></div><div class="mr"><div class="mr-l"><div class="mn">Spanish Latte</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Spanish Cortado</div></div><div class="mp">23</div></div><div class="mr"><div class="mr-l"><div class="mn">Saffron Latte</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Cafe Mocha</div></div><div class="mp">25</div></div></div><div class="mpn">Page 1 of 7 · Prices in AED</div></div>
+<div class="menu-p" data-p="1"><div class="mh"><div class="mh-i">🧊</div><div><div class="mh-t">Iced & Signature</div><div class="mh-s">Chilled perfection, unique blends</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn">Iced Americano</div></div><div class="mp">18</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Latte</div></div><div class="mp">23</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Spanish</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Saffron</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Mocha</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Caramel</div></div><div class="mp">25</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn accent">Cheeks</div><div class="md">Our signature special drink</div></div><div class="mp">26</div></div><div class="mr"><div class="mr-l"><div class="mn accent">Affogato</div><div class="md">Espresso meets indulgence</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Hot V60</div><div class="md">Manual brew</div></div><div class="mp">24</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced V60</div></div><div class="mp">24</div></div><div class="mr"><div class="mr-l"><div class="mn">Cold Brew</div></div><div class="mp">28</div></div></div><div class="mpn">Page 2 of 7</div></div>
+<div class="menu-p" data-p="2"><div class="mh"><div class="mh-i">🍵</div><div><div class="mh-t">Matcha & Shakes</div><div class="mh-s">Teas, milkshakes & specialty drinks</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn">Hot Matcha</div></div><div class="mp">26</div></div><div class="mr"><div class="mr-l"><div class="mn">Iced Matcha</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Hibiscus Iced Tea</div></div><div class="mp">27</div></div><div class="mr"><div class="mr-l"><div class="mn">Hot Chocolate</div></div><div class="mp">20</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn accent">Milkshakes</div><div class="md">Banana · Lotus · Oreo · Pistachio · Chocolate · Kinder · Nutella · Galaxy & more</div></div><div class="mp">12/15</div></div><div class="mr"><div class="mr-l"><div class="mn">Einstein Milkshake</div></div><div class="mp">18</div></div><div class="mr"><div class="mr-l"><div class="mn">Unicorn Milkshake</div></div><div class="mp">18</div></div><div class="mr"><div class="mr-l"><div class="mn">Pomegranate Yogurt</div></div><div class="mp">15</div></div><div class="mr"><div class="mr-l"><div class="mn">Maha</div></div><div class="mp">15</div></div></div><div class="mpn">Page 3 of 7</div></div>
+<div class="menu-p" data-p="3"><div class="mh"><div class="mh-i">🥞</div><div><div class="mh-t">Crepes & Pancakes</div><div class="mh-s">Hand-folded, made to order</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn">Nutella Crepe</div></div><div class="mp">22</div></div><div class="mr"><div class="mr-l"><div class="mn">Nutella + Strawberry</div></div><div class="mp">25</div></div><div class="mr"><div class="mr-l"><div class="mn">Kinder Crepe</div></div><div class="mp">32</div></div><div class="mr"><div class="mr-l"><div class="mn">Pistachio Crepe</div></div><div class="mp">35</div></div><div class="mr"><div class="mr-l"><div class="mn">Oreo Crepe</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Lotus Crepe</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Brownie Crepe</div></div><div class="mp">35</div></div><div class="mr"><div class="mr-l"><div class="mn">Sushi / Red Velvet Crepe</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Belgium Choc Strawberry</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Customized Crepe</div></div><div class="mp">40</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn">Nutella Pancake</div></div><div class="mp">24</div></div><div class="mr"><div class="mr-l"><div class="mn">Pistachio / Lotus Pancake</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Waffle / Pancake Specials</div></div><div class="mp">30</div></div></div><div class="mpn">Page 4 of 7</div></div>
+<div class="menu-p" data-p="4"><div class="mh"><div class="mh-i">🥐</div><div><div class="mh-t">Breakfast & Cakes</div><div class="mh-s">Morning treats & sweet slices</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn">Acai Bowl</div></div><div class="mp">34</div></div><div class="mr"><div class="mr-l"><div class="mn">French Toast</div></div><div class="mp">33</div></div><div class="mr"><div class="mr-l"><div class="mn">Avocado Toast</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Plain Croissant</div></div><div class="mp">14</div></div><div class="mr"><div class="mr-l"><div class="mn">Cheese / Za'atar Croissant</div></div><div class="mp">15</div></div><div class="mr"><div class="mr-l"><div class="mn">Egg Croissant</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Chocolate Croissant</div></div><div class="mp">15</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn">Tiramisu</div></div><div class="mp">28</div></div><div class="mr"><div class="mr-l"><div class="mn">Profiterole Chocolate</div></div><div class="mp">28</div></div><div class="mr"><div class="mr-l"><div class="mn">Lotus Sponge Cake</div></div><div class="mp">28</div></div><div class="mr"><div class="mr-l"><div class="mn">San Sebastian Cheesecake</div></div><div class="mp">32</div></div><div class="mr"><div class="mr-l"><div class="mn">Honey Cake</div></div><div class="mp">28</div></div><div class="mr"><div class="mr-l"><div class="mn">Mango Passion</div></div><div class="mp">28</div></div></div><div class="mpn">Page 5 of 7</div></div>
+<div class="menu-p" data-p="5"><div class="mh"><div class="mh-i">🍦</div><div><div class="mh-t">Ice Cream</div><div class="mh-s">Rolled, scooped & layered</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn accent">Roll Ice Cream</div><div class="md">Kinder · Nutella · Lotus · Oreo · Mango · Pistachio · Vanilla · Coffee & more</div></div><div class="mp">18/33</div></div><div class="mr"><div class="mr-l"><div class="mn">Mix Roll Ice Cream</div></div><div class="mp">20/36</div></div><div class="mr"><div class="mr-l"><div class="mn">Vanilla Ice Cream</div></div><div class="mp">10/12/14</div></div><div class="mr"><div class="mr-l"><div class="mn">Chocolate Ice Cream</div></div><div class="mp">12/14/16</div></div><div class="mr"><div class="mr-l"><div class="mn">Fresh Mango Ice Cream</div></div><div class="mp">14/16/18</div></div><div class="mr"><div class="mr-l"><div class="mn">Strawberry Ice Cream</div></div><div class="mp">10/12/14</div></div><div class="mr"><div class="mr-l"><div class="mn">Watermelon Ice Cream</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Cone Ice Cream</div></div><div class="mp">5</div></div><div class="mr"><div class="mr-l"><div class="mn">Scoop Falooda</div></div><div class="mp">16/20</div></div><div class="mr"><div class="mr-l"><div class="mn">Molten Cake</div></div><div class="mp">18</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn accent">Ice Cream Layers</div><div class="md">Vanilla Strawberry · Mango Choco · Lotus Crema · Pistachio Crunchy & more</div></div><div class="mp">10–18</div></div></div><div class="mpn">Page 6 of 7</div></div>
+<div class="menu-p" data-p="6"><div class="mh"><div class="mh-i">🥤</div><div><div class="mh-t">Juices & Smoothies</div><div class="mh-s">Fresh pressed daily</div></div></div><div class="ml"><div class="mr"><div class="mr-l"><div class="mn accent">Fresh Juices</div><div class="md">Kiwi · Mango · Orange · Strawberry · Watermelon · Pomegranate · Avocado & more</div></div><div class="mp">12/14</div></div><div class="mr"><div class="mr-l"><div class="mn">Lemon Mint</div></div><div class="mp">10/12</div></div><div class="mr"><div class="mr-l"><div class="mn accent">Fresh Fruit Pieces</div><div class="md">Pineapple Kiwi · Mango · Watermelon · Mixed</div></div><div class="mp">15</div></div><div class="mr"><div class="mr-l"><div class="mn">Acai Smoothie</div></div><div class="mp">30</div></div><div class="mr"><div class="mr-l"><div class="mn">Mango Passion / Love Berryz</div></div><div class="mp">18</div></div><div class="mr"><div class="mr-l"><div class="mn">Bubble Coffee</div></div><div class="mp">15/18</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn accent">Mojitos</div><div class="md">Blueberry · Strawberry · Lemon Mint · Passion Fruit · Mango & more</div></div><div class="mp">15</div></div><div class="mr"><div class="mr-l"><div class="mn">Energy Mojito</div></div><div class="mp">20</div></div><div class="mr menu-sep"><div class="mr-l"><div class="mn accent">Slush</div><div class="md">Yogurt · Vimto · Blue · Strawberry · Black Berry · Mixed</div></div><div class="mp">8/12</div></div></div><div class="mpn">Page 7 of 7</div></div>
+</div><div class="m-nav"><button class="m-btn" id="mP" disabled aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><div class="m-dots" id="mD"></div><button class="m-btn" id="mN" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button></div></div></div></section>
+
+<section class="specials" id="specials"><div class="container"><div class="sh sr"><div class="sh-lb">Crowd Favourites</div><h2 class="sh-t">Can't Miss These</h2><p class="sh-d">The treats guests can't stop raving about.</p></div></div>
+<div class="sp-scroll">
+<div class="sc sr"><div class="sc-img"><img src="pictures/rolled-icecream.jpg" alt="Rolled ice cream" loading="lazy"><span class="sc-badge">Fan Fave</span></div><div class="sc-body"><h3>Rolled Ice Cream</h3><p>Made fresh on a frozen plate — 13 flavours, infinite toppings.</p><div class="sc-ft"><span class="sc-pr">From 18 AED</span><span class="sc-tag">Ice Cream</span></div></div></div>
+<div class="sc sr sr-d1"><div class="sc-img"><img src="pictures/pistachio-crepe.jpg" alt="Pistachio crepe" loading="lazy"><span class="sc-badge">Must Try</span></div><div class="sc-body"><h3>Pistachio Crepe</h3><p>Premium pistachio cream, crushed nuts — a showstopper.</p><div class="sc-ft"><span class="sc-pr">35 AED</span><span class="sc-tag">Crepes</span></div></div></div>
+<div class="sc sr sr-d2"><div class="sc-img"><img src="pictures/pistachio-cake.jpg" alt="Artisan cake" loading="lazy"><span class="sc-badge">Artisan</span></div><div class="sc-body"><h3>Artisan Cakes</h3><p>Tiramisu, San Sebastian, Lotus Sponge — each slice is indulgence.</p><div class="sc-ft"><span class="sc-pr">From 28 AED</span><span class="sc-tag">Cakes</span></div></div></div>
+<div class="sc sr sr-d3"><div class="sc-img"><img src="pictures/matcha-latte.jpg" alt="Matcha latte" loading="lazy"><span class="sc-badge">Popular</span></div><div class="sc-body"><h3>Iced Matcha</h3><p>Ceremonial-grade matcha, creamy milk, served over ice.</p><div class="sc-ft"><span class="sc-pr">30 AED</span><span class="sc-tag">Matcha</span></div></div></div>
+<div class="sc sr sr-d4"><div class="sc-img"><img src="pictures/lotus-crepe.jpg" alt="Lotus crepe" loading="lazy"><span class="sc-badge">Indulgent</span></div><div class="sc-body"><h3>Lotus Crepe</h3><p>Rich caramel Biscoff spread in a perfectly golden crepe.</p><div class="sc-ft"><span class="sc-pr">30 AED</span><span class="sc-tag">Crepes</span></div></div></div>
+</div></section>
+
+<section class="gallery" id="gallery"><div class="container"><div class="sh sr"><div class="sh-lb">Gallery</div><h2 class="sh-t">A Peek Inside</h2><p class="sh-d">Pink walls, warm vibes, and treats that look as good as they taste.</p></div>
+<div class="gal-g">
+<div class="gal-i wide sr" data-src="pictures/storefront.jpg"><img src="pictures/storefront.jpg" alt="Double Scoop Cafe storefront"></div>
+<div class="gal-i landscape sr sr-d1" data-src="pictures/interior-counter.jpg"><img src="pictures/interior-counter.jpg" alt="Interior counter"></div>
+<div class="gal-i landscape sr sr-d2" data-src="pictures/interior-arches.jpg"><img src="pictures/interior-arches.jpg" alt="Interior arches"></div>
+<div class="gal-i landscape sr sr-d1" data-src="pictures/interior-full.jpg"><img src="pictures/interior-full.jpg" alt="Full interior"></div>
+<div class="gal-i landscape sr sr-d3" data-src="pictures/rolled-icecream.jpg"><img src="pictures/rolled-icecream.jpg" alt="Rolled ice cream"></div>
+<div class="gal-i landscape sr sr-d1" data-src="pictures/v60-iced.jpg"><img src="pictures/v60-iced.jpg" alt="V60 iced coffee"></div>
+<div class="gal-i landscape sr sr-d2" data-src="pictures/iced-coffee-desserts.jpg"><img src="pictures/iced-coffee-desserts.jpg" alt="Coffee and desserts"></div>
+<div class="gal-i wide sr sr-d1" data-src="pictures/pistachio-crepe.jpg"><img src="pictures/pistachio-crepe.jpg" alt="Pistachio crepe"></div>
+<div class="gal-i wide sr sr-d2" data-src="pictures/lotus-crepe.jpg"><img src="pictures/lotus-crepe.jpg" alt="Lotus crepe"></div>
+</div></div></section>
+
+<div class="lb" id="lb"><div class="lb-x" id="lbX">✕</div><img src="" alt="" id="lbI"></div>
+
+<section class="reviews"><div class="container"><div class="sh sr"><div class="sh-lb">Reviews</div><h2 class="sh-t">What Guests Say</h2><p class="sh-d">4.9 stars across 377+ Google reviews.</p></div>
+<div class="rev-g">
+<div class="rev-c sr"><div class="rev-st">★★★★★</div><p class="rev-t">The rolled ice cream is unreal! They make it right in front of you. The Lotus with Kinder topping is absolutely heavenly. The pink decor is so cute for photos too.</p><div class="rev-a"><div class="rev-av">S</div><div><div class="rev-n">Sara M.</div><div class="rev-v">Google Review</div></div></div></div>
+<div class="rev-c sr sr-d1"><div class="rev-st">★★★★★</div><p class="rev-t">Best specialty coffee in the area. The V60 is brewed perfectly every time, and their saffron latte is something I've never found anywhere else. A hidden gem!</p><div class="rev-a"><div class="rev-av">K</div><div><div class="rev-n">Khalid A.</div><div class="rev-v">Google Review</div></div></div></div>
+<div class="rev-c sr sr-d2"><div class="rev-st">★★★★★</div><p class="rev-t">We ordered the pistachio crepe and acai bowl — both incredible. Staff is super friendly and the atmosphere feels like a treat just walking in. My kids love it!</p><div class="rev-a"><div class="rev-av">F</div><div><div class="rev-n">Fatima R.</div><div class="rev-v">Google Review</div></div></div></div>
+</div></div></section>
+
+<section class="location" id="location"><div class="container"><div class="sh sr"><div class="sh-lb">Visit Us</div><h2 class="sh-t">Come Say Hello</h2><p class="sh-d">Open every day from morning until late.</p></div>
+<div class="loc-g"><div class="sr"><h3 class="loc-h">Double Scoop Cafe</h3>
+<div class="loc-i"><div class="loc-ic">📍</div><div class="loc-t"><h4>Address</h4><p>Al Abyat St – Al Sa'adah – Zone 1<br>Opp. View Tower Muroor, Abu Dhabi</p></div></div>
+<div class="loc-i"><div class="loc-ic">🕐</div><div class="loc-t"><h4>Hours</h4><p>Every day: 8:30 AM – 12:30 AM</p></div></div>
+<div class="loc-i"><div class="loc-ic">📞</div><div class="loc-t"><h4>Phone & Delivery</h4><p><a href="tel:+971544549670">054 454 9670</a><br>Home delivery available</p></div></div>
+<div class="loc-i"><div class="loc-ic">🌐</div><div class="loc-t"><h4>Online</h4><p><a href="https://www.doublescooopcafe.com" target="_blank" rel="noopener">doublescooopcafe.com</a><br>@doublescooopcafe</p></div></div>
+<div style="margin-top:4px"><a href="https://maps.app.goo.gl/QnRGrqRgMxAiQsUC7" target="_blank" rel="noopener" class="btn btn-f">Get Directions →</a></div>
+</div><div class="loc-map sr sr-d2"><iframe src="https://maps.google.com/maps?q=Double+Scoop+Cafe+Al+Abyat+St+Abu+Dhabi&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div></section>
+
+<section class="cta"><div class="container"><h2 class="sr">Craving Something Sweet?</h2><p class="sr sr-d1">Order now for pickup or home delivery — open until 12:30 AM, every single day.</p><a href="tel:+971544549670" class="btn-w sr sr-d2">📞 Call to Order</a></div></section>
+
+<footer class="footer"><div class="container"><div class="ft-g"><div><div class="ft-logo">Double Scoop Cafe</div><p class="ft-desc">Where the flavour inspires you. Abu Dhabi's favourite spot for specialty coffee, rolled ice cream, and pure happiness.</p><div class="ft-soc"><a href="https://www.instagram.com/doublescooopcafe" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://www.facebook.com/doublescooopcafe" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385h-3.047v-3.47h3.047v-2.642c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385c5.738-.9 10.126-5.864 10.126-11.854z"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div></div>
+<div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#specials">Specials</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+<div><h4>Menu</h4><ul><li><a href="#menu">Coffee</a></li><li><a href="#menu">Ice Cream</a></li><li><a href="#menu">Crepes</a></li><li><a href="#menu">Juices</a></li><li><a href="#menu">Cakes</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+971544549670">054 454 9670</a></li><li><a href="https://maps.app.goo.gl/QnRGrqRgMxAiQsUC7" target="_blank">Al Sa'adah, Abu Dhabi</a></li><li><a href="#">8:30 AM – 12:30 AM</a></li></ul></div>
+</div><div class="ft-bot">&copy; 2026 Double Scoop Cafe. All rights reserved. Visa & MasterCard accepted.</div></div></footer>
+
+<script>
+const nav=document.getElementById('nav'),nT=document.getElementById('nT'),nL=document.getElementById('nL'),nC=document.getElementById('nC');
+nT.addEventListener('click',()=>{nT.classList.toggle('open');nL.classList.toggle('open');nC.classList.toggle('open')});
+document.querySelectorAll('.nav-links a,.nav-cta a').forEach(a=>a.addEventListener('click',()=>{nT.classList.remove('open');nL.classList.remove('open');nC.classList.remove('open')}));
+window.addEventListener('scroll',()=>{const y=window.scrollY,hH=document.querySelector('.hero').offsetHeight;nav.classList.toggle('scrolled',y>60);y<hH-100?nav.classList.add('hm'):nav.classList.remove('hm')},{passive:true});
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{const y=window.scrollY+120;secs.forEach(s=>{const l=document.querySelector(`.nav-links a[href="#${s.id}"]`);if(l)l.classList.toggle('active',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight)})},{passive:true});
+const pC=document.getElementById('hPts');for(let i=0;i<18;i++){const p=document.createElement('div');p.className='hero-pt';p.style.left=Math.random()*100+'%';const s=Math.random()*3+2;p.style.width=p.style.height=s+'px';p.style.animationDuration=(Math.random()*8+8)+'s';p.style.animationDelay=(Math.random()*8)+'s';pC.appendChild(p)}
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.sr,.sr-s').forEach(el=>ro.observe(el));
+const pages=document.querySelectorAll('.menu-p'),tP=pages.length;let cP=0;
+const pB=document.getElementById('mP'),nB=document.getElementById('mN'),dC=document.getElementById('mD');
+for(let i=0;i<tP;i++){const d=document.createElement('div');d.className='m-dot'+(i===0?' on':'');d.addEventListener('click',()=>gP(i));dC.appendChild(d)}
+function gP(i){if(i===cP||i<0||i>=tP)return;const dir=i>cP?1:-1;pages[cP].classList.remove('on');pages[cP].classList.add('pv');pages[cP].style.transform='scale(.97)';cP=i;pages[cP].style.transform='scale(.97)';requestAnimationFrame(()=>{pages[cP].classList.add('on');pages[cP].classList.remove('pv')});document.querySelectorAll('.m-dot').forEach((d,j)=>d.classList.toggle('on',j===cP));pB.disabled=cP===0;nB.disabled=cP===tP-1;pages[cP].scrollTop=0}
+pB.addEventListener('click',()=>gP(cP-1));nB.addEventListener('click',()=>gP(cP+1));
+let tSX=0,tSY=0;const bk=document.getElementById('mB');
+bk.addEventListener('touchstart',e=>{tSX=e.changedTouches[0].screenX;tSY=e.changedTouches[0].screenY},{passive:true});
+bk.addEventListener('touchend',e=>{const dx=tSX-e.changedTouches[0].screenX;const dy=tSY-e.changedTouches[0].screenY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx>0?gP(cP+1):gP(cP-1)}},{passive:true});
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbI');
+document.querySelectorAll('.gal-i').forEach(i=>i.addEventListener('click',()=>{const src=i.dataset.src||i.querySelector('img').src;lbI.src=src;lb.classList.add('open');document.body.style.overflow='hidden'}));
+document.getElementById('lbX').addEventListener('click',cLb);lb.addEventListener('click',e=>{if(e.target===lb)cLb()});
+function cLb(){lb.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+</script>
+</body>
+</html>
